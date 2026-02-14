@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 120vh;
+            background: linear-gradient(-45deg, #ff4e50, #ff6f91, #ff9671, #ffc75f);
+            background-size: 400% 400%;
+            animation: gradient 10s ease infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* ❤️ Floating Hearts */
+        .heart {
+            position: absolute;
+            bottom: -20px;
+            font-size: 18px;
+            animation: floatUp 6s linear infinite;
+            color: #fff;
+            opacity: 0.8;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-110vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* 💎 Card */
+        .card {
+            width: 90%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            padding: 35px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            margin-bottom: 110px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 30px;
+            font-size: 17px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .yes {
+            background: #ff4e50;
+            color: white;
+        }
+
+        .no {
+            background: #333;
+            color: white;
+            position: relative;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        /* 🔥 3D Slider Secret Style */
+        .slider-container {
+            position: relative;
+            width: 280px;
+            height: 380px;
+            perspective: 1200px;
+            margin-bottom: 60px;
+        }
+
+        .slider {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1.2s cubic-bezier(.77, 0, .18, 1);
+        }
+
+        .slide {
+            position: absolute;
+            width: 220px;
+            height: 340px;
+            left: 30px;
+            top: 20px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+            transition: 0.6s;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7);
+            transition: 0.6s;
+        }
+
+        .slide.active img {
+            filter: brightness(1);
+        }
+
+        /* 🔥 Stylish Arrows */
+        .arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.3s;
+            backdrop-filter: blur(8px);
+        }
+
+        .arrow:hover {
+            background: #ff4e50;
+            transform: translateY(-50%) scale(1.2);
+        }
+
+        .left-arrow {
+            left: -60px;
+        }
+
+        .right-arrow {
+            right: -60px;
+        }
+
+        /* 💌 Love Text */
+        .love-text {
+            max-width: 500px;
+            text-align: center;
+            font-size: 22px;
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 1.5s ease;
+        }
+
+        .love-text.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>you already have my heart but ... will you make this valentine's day unforgettable by being mine? 👀❤️</h1>
+        <div class="buttons">
+            <button class="yes" onclick="loveYes()">Yes 😍</button>
+            <button class="no" id="noBtn">No 😢</button>
+        </div>
+        <div id="gif" style="margin-top:20px;"></div>
+    </div>
+
+    <!-- 🔥 3D Slider -->
+    <div class="slider-container">
+        <div class="arrow left-arrow" onclick="prevSlide()">❮</div>
+
+        <div class="slider" id="slider">
+            <div class="slide"><img src="./WhatsApp Image 2026-02-13 at 6.04.03 PM (1).jpeg"></div>
+            <div class="slide"><img src="./WhatsApp Image 2026-02-13 at 6.04.03 PM (2).jpeg"></div>
+            <div class="slide"><img src="./WhatsApp Image 2026-02-13 at 6.04.03 PM.jpeg"></div>
+            <div class="slide"><img src="./WhatsApp Image 2026-02-13 at 6.04.04 PM.jpeg"></div>
+            <div class="slide"><img src="./WhatsApp Image 2026-02-14 at 1.46.32 AM (1).jpeg"></div>
+        </div>
+        <div class="arrow right-arrow" onclick="nextSlide()">❯</div>
+        <div class="arrow left-arrow" onclick="prevSlide()">❮</div>
+    </div>
+
+    <div class="love-text" id="loveText">
+        i know that we have been fighting the last few months bt that doesn't change the fact that i love you ❤️<br>
+        yes.... i love you even more than my self i love evey single detale on you i love how you smile and how you look at me 😍
+        i love myself when im just being besides you i just feel home and i just want to contnue my whoe life with you 💖💋
+        im sorry if i hurt you before i hobe you forgive me and i know that you love me like i love you 💋<br>
+          and if the world is ending i wanna be next to you 🥰     
+    </div>
+
+    <script>
+
+        /* ❤️ Floating Hearts */
+        setInterval(() => {
+            let heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (Math.random() * 15 + 15) + "px";
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }, 500);
+
+
+        /* 😈 No Button Near Mouse */
+        const noBtn = document.getElementById("noBtn");
+
+        document.addEventListener("mousemove", function (e) {
+            let rect = noBtn.getBoundingClientRect();
+            let dx = e.clientX - rect.left;
+            let dy = e.clientY - rect.top;
+
+            if (Math.abs(dx) < 60 && Math.abs(dy) < 60) {
+                let moveX = (Math.random() - 0.5) * 200;
+                let moveY = (Math.random() - 0.5) * 150;
+                noBtn.style.transform = `translate(${moveX}px,${moveY}px)`;
+            }
+        });
+
+        noBtn.onclick = function () {
+            document.getElementById("gif").innerHTML =
+                "<img src='https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif' width='200'>";
+        }
+
+        function loveYes() {
+            document.getElementById("gif").innerHTML =
+                "<img src='https://media.giphy.com/media/l2QDM9Jnim1YVILXa/giphy.gif' width='200'>";
+        }
+
+
+        /* 🔥 3D Secret Slider */
+        const slider = document.getElementById("slider");
+        const slides = document.querySelectorAll(".slide");
+        const loveText = document.getElementById("loveText");
+
+        const total = slides.length;
+        let angle = 0;
+        const rotateStep = 360 / total;
+        const radius = 220; // كل ما تقل الرقم يبقى سيكرت أكتر
+
+        // Arrange slides in circle
+        slides.forEach((slide, i) => {
+            slide.style.transform =
+                `rotateY(${i * rotateStep}deg) translateZ(${radius}px)`;
+        });
+
+        // Highlight active image
+        function updateActive() {
+            slides.forEach(slide => slide.classList.remove("active"));
+
+            let activeIndex =
+                ((-angle / rotateStep) % total + total) % total;
+
+            slides[Math.round(activeIndex)].classList.add("active");
+
+            if (loveText) {
+                loveText.classList.add("show");
+            }
+        }
+
+        // Next / Prev
+        function nextSlide() {
+            angle -= rotateStep;
+            slider.style.transform = `rotateY(${angle}deg)`;
+            updateActive();
+        }
+
+        function prevSlide() {
+            angle += rotateStep;
+            slider.style.transform = `rotateY(${angle}deg)`;
+            updateActive();
+        }
+
+        // Auto rotate every 4 seconds (سينمائي كده)
+        let autoRotate = setInterval(() => {
+            nextSlide();
+        }, 4000);
+
+        // Stop auto rotate on hover
+        slider.addEventListener("mouseenter", () => {
+            clearInterval(autoRotate);
+        });
+
+        slider.addEventListener("mouseleave", () => {
+            autoRotate = setInterval(() => {
+                nextSlide();
+            }, 4000);
+        });
+
+        updateActive();
+
+    </script>
+
+
+</body>
+
+</html>
